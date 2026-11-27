@@ -45,3 +45,23 @@ def plot_confusion(cm, class_ids, title="Confusion matrix"):
     plt.ylabel("True")
     plt.title(title)
     plt.show()
+
+
+def plot_class_balance(y_dict, title="Class distribution"):
+    """y_dict e.g. {"Arnhem": y_train, "Renkum": y_val}. Log scale shows rare classes."""
+    names = [name for _, name in COLOR_MAP.values()]
+    n = len(names)
+    plt.figure(figsize=(11, 4.5))
+    width = 0.8 / len(y_dict)
+    x = np.arange(n)
+    i = 0
+    for label, y in y_dict.items():
+        share = np.bincount(y, minlength=n) / len(y) * 100
+        plt.bar(x + i * width, share, width=width, label=label)
+        i += 1
+    plt.xticks(x + width * (len(y_dict) - 1) / 2, names, rotation=45, ha="right")
+    plt.yscale("log")
+    plt.ylabel("Share of pixels (%) [log scale]")
+    plt.title(title)
+    plt.legend()
+    plt.tight_layout()
