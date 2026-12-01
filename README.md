@@ -27,17 +27,6 @@ python -m landcover.train --model rf_smote --mode region --indices
 6. **Evaluation.** Macro IoU (Jaccard), per-class IoU and a normalised confusion matrix.
    Predicted maps are compared with the ground truth visually.
 
-## Results
-
-Metric: macro IoU. Region validation (train Arnhem, validate Renkum) is the main
-number, because it is the only scheme that tests generalisation to an unseen area,
-which is what predicting Wageningen requires.
-
-| Model | Imbalance handling | Features | Macro IoU (region) |
-|---|---|---|---|
-| Random Forest | class_weight="balanced" | 12 bands + 3 indices | 0.4768 |
-| Random Forest | undersample + SMOTE | 12 bands + 3 indices | 0.4868 |
-| KNN | ... | ... | ... |
 
 ## What helped and what did not
 
