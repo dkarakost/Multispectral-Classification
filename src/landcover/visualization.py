@@ -25,15 +25,14 @@ def plot_map(class_map, title, ax=None):
     if ax is None:
         ax = plt.gca()
     ax.imshow(class_map, cmap=CMAP, vmin=0, vmax=len(COLOR_MAP) - 1, interpolation="nearest")
-    ax.set_title(title)
+    ax.set_title(title, pad=5)
     ax.axis("off")
 
 
-def plot_legend():
+def add_legend(fig, ncols=5):
+    """Put the land cover legend at the bottom of an existing figure."""
     handles = [Patch(color=c, label=n) for c, n in COLOR_MAP.values()]
-    plt.figure(figsize=(0.1, 0.1))
-    plt.legend(handles=handles, ncols=2, loc="upper right")
-    plt.axis("off")
+    fig.legend(handles=handles, ncols=ncols, loc="lower center", frameon=False)
 
 
 def plot_confusion(cm, class_ids, title="Confusion matrix"):
@@ -51,7 +50,7 @@ def plot_class_balance(y_dict, title="Class distribution"):
     """y_dict e.g. {"Arnhem": y_train, "Renkum": y_val}. Log scale shows rare classes."""
     names = [name for _, name in COLOR_MAP.values()]
     n = len(names)
-    plt.figure(figsize=(11, 4.5))
+    plt.figure(figsize=(11, 6))
     width = 0.8 / len(y_dict)
     x = np.arange(n)
     i = 0
@@ -65,3 +64,9 @@ def plot_class_balance(y_dict, title="Class distribution"):
     plt.title(title)
     plt.legend()
     plt.tight_layout()
+
+def rgb_image(image, low=2, high=98):
+    """True-colour composite from a (bands, H, W) Sentinel-2 image (B4, B3, B2)."""
+    rgb = np.stack([image[3], image[2], image[1]], axis=-1)  # B4, B3, B2
+    lo, hi = np.percentile(rgb, (low, high))
+    return np.clip((rgb - lo) / (hi - lo), 0, 1)
