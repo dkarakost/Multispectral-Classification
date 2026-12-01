@@ -50,14 +50,11 @@ Renkum: ground truth vs. prediction (Random Forest, trained on Arnhem)
   They likely overlap spectrally with Herbaceous vegetation, and resampling cannot
   fix that.
 
-## Validation: why random k-fold is not used for model selection
+## Validation: why random splits are not used for model selection
 
-Random k-fold and random splits scored much higher (about 0.54-0.61) than region
-validation (about 0.47-0.49), with a very small spread across folds (±0.003).
-Neighbouring pixels are nearly identical, so random splits put near-duplicates in
-both training and validation (spatial autocorrelation leakage). These scores are
-therefore optimistic and do not reflect performance on a new area. Region validation
-is used for all model comparisons.
+Random 5-fold CV and a random 70/30 split shuffle all pixels of Arnhem and Renkum together and scored a macro IoU of about 0.54-0.61. Training on Arnhem and validating on Renkum (region validation) scored about 0.47-0.49.
+
+The higher random-split scores are optimistic. Land cover forms contiguous patches, so neighbouring pixels have nearly identical spectra and labels. A random split puts such near-duplicates in both training and validation (spatial autocorrelation leakage), and both areas are seen during training, so the model is never tested on a new location.
 
 ## Final prediction
 

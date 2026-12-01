@@ -9,3 +9,8 @@ chache/
 # ignore tiff files 
 *.tiff
 .tif 
+
+# igonre vs code file 
+*.vscode/
+
+

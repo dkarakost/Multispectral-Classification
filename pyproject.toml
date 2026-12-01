@@ -2,11 +2,14 @@
 name = "landcover"
 version = "0.1.0"
 requires-python = ">=3.10"
+dependencies = [
+    "numpy", "rasterio", "scikit-learn", "imbalanced-learn",
+    "matplotlib", "seaborn", "pandas",
+]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/landcover"]
-
+[tool.setuptools.packages.find]
+where = ["src"]
