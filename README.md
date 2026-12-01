@@ -31,7 +31,7 @@ python -m landcover.train --model rf_smote --mode region --indices
 
 Renkum: ground truth vs. prediction (Random Forest, trained on Arnhem)
 
-![Renkum prediction](outputs/renkum_rf_smote.png)
+![Renkum prediction](outputs/renkum_map_RF.png)
 
 ## What helped and what did not
 
